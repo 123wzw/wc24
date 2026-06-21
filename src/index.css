@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-cyber-border;
+  }
+  
+  body {
+    @apply bg-cyber-darker text-gray-100 font-sans antialiased;
+    background-image: 
+      radial-gradient(ellipse at top, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+      linear-gradient(rgba(0, 212, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.3);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.5);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-cyber-panel backdrop-blur-xl border border-cyber-border rounded-2xl;
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition-all duration-300 hover:border-cyber-blue/40 hover:shadow-[0_0_30px_rgba(0,212,255,0.1)];
+  }
+
+  .neon-text {
+    @apply text-cyber-blue;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+
+  .neon-border {
+    @apply border-cyber-blue/50;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2), inset 0 0 15px rgba(0, 212, 255, 0.05);
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyber-blue via-cyber-purple to-cyber-pink bg-clip-text text-transparent;
+    background-size: 200% 200%;
+    animation: gradient-x 3s ease infinite;
+  }
+
+  .btn-primary {
+    @apply px-6 py-2.5 bg-gradient-to-r from-cyber-blue to-cyber-purple text-white font-medium rounded-xl transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,212,255,0.4)] hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-2.5 bg-cyber-panel border border-cyber-border text-gray-200 font-medium rounded-xl transition-all duration-300 hover:border-cyber-blue/40 hover:bg-cyber-blue/5;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-cyber-darker/50 border border-cyber-border rounded-xl text-gray-100 placeholder-gray-500 focus:outline-none focus:border-cyber-blue/50 focus:ring-1 focus:ring-cyber-blue/30 transition-all duration-300;
+  }
+
+  .stat-card {
+    @apply glass-panel-hover p-6 flex flex-col gap-2;
+  }
+
+  .nav-link {
+    @apply px-4 py-2 rounded-lg text-gray-400 hover:text-cyber-blue hover:bg-cyber-blue/10 transition-all duration-300;
+  }
+
+  .nav-link-active {
+    @apply text-cyber-blue bg-cyber-blue/15;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
